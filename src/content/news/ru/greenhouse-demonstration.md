@@ -8,6 +8,7 @@ summary: "Даниил Чеботарев рассказал гостям уни
 image:
   src: /images/news-greenhouse-demonstration.jpg
   alt: "Демонстрация проекта на экране"
+projects: [ru/lighting]
 gallery:
   - src: /images/news-greenhouse-demonstration-1.jpg
     alt: "Встреча за круглым столом"

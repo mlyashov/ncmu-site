@@ -66,12 +66,16 @@ export const collections = {
       ...material, code: text, image,
       team,
       photos: z.array(image).default([]),
+      zoomPhotos: z.boolean().default(false),
       charts: z.array(image).default([]),
-      videos: z.array(z.strictObject({
-        title: text,
-        src: text.regex(/^\/videos\/[a-zA-Z0-9_-]+\.(mp4|webm)$/).refine(path => existsSync('public' + path)),
-        captions: text.regex(/^\/videos\/[a-zA-Z0-9_-]+\.vtt$/).refine(path => existsSync('public' + path)),
-      })).default([]),
+      videos: z.array(z.union([
+        z.strictObject({
+          title: text,
+          src: text.regex(/^\/videos\/[a-zA-Z0-9_-]+\.(mp4|webm)$/).refine(path => existsSync('public' + path)),
+          captions: text.regex(/^\/videos\/[a-zA-Z0-9_-]+\.vtt$/).refine(path => existsSync('public' + path)),
+        }),
+        z.strictObject({ title: text, driveId: text.regex(/^[a-zA-Z0-9_-]+$/) }),
+      ])).default([]),
       result: text.optional(), stage: text.optional(), slide: text.optional(),
     }),
   }),

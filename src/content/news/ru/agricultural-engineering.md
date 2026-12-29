@@ -8,6 +8,7 @@ summary: "Иван Наумов рассказал о формировании �
 image:
   src: /images/news-agricultural-engineering.jpg
   alt: "Ряды растений в теплице"
+projects: [ru/lighting]
 gallery:
   - src: /images/news-agricultural-engineering-1.png
     alt: "Система выращивания в теплице"

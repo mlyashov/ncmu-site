@@ -12,6 +12,10 @@ import Draft from '../../components/Draft.astro';
 export async function getStaticPaths() { return detailPages(); }
 const { entry, parent, related } = Astro.props;
 const { data } = entry;
+const gallery = entry.collection === 'news' ? entry.data.gallery
+  : entry.collection === 'projects' ? entry.data.photos : [];
+const hasViewer = entry.collection === 'news' || gallery.length > 0
+  || (entry.collection === 'projects' && entry.data.zoomPhotos);
 const groups = (await sections()).map(({entry: page, slug}) => ({
   title: page.data.title,
   items: related.filter(item => catalogs[item.collection] === slug),
@@ -26,7 +30,7 @@ const { Content } = await render(entry);
     <div class="article">
       {entry.collection === 'news' && data.source &&
         <p class="news-credit"><a href={data.source}>Медиапортал ДГТУ ↗</a></p>}
-      {data.image && (entry.collection === 'news'
+      {data.image && (hasViewer
         ? <a class="news-cover" href={data.image.src}><img class="cover" src={data.image.src} alt={data.image.alt}/></a>
         : <img class="cover" src={data.image.src} alt={data.image.alt}/>)}
       {'code' in data && <small>{data.code}{(data.categories.length || data.date) ? ' · ' : ''}</small>}
@@ -37,17 +41,15 @@ const { Content } = await render(entry);
       {'doi' in data && data.doi && <p><a href={'https://doi.org/' + data.doi}>DOI {data.doi}</a></p>}
       {'email' in data && data.email && <p><a href={'mailto:' + data.email}>{data.email}</a></p>}
       {'model' in data && data.model && <p>Модель {data.model}</p>}
-      {entry.collection === 'news' ? <>
-        <div class="news-body"><Content/></div>
-        {entry.data.gallery.length > 0 && <section>
-          <h2>Фотогалерея</h2>
-          <div class="news-gallery">
-            {entry.data.gallery.map(photo => (
-              <a href={photo.src}><img decoding="async" src={import.meta.env.DEV ? photo.src : '/thumbs' + photo.src + '.webp'} alt={photo.alt} loading="lazy"/></a>
-            ))}
-          </div>
-        </section>}
-      </> : <Content/>}
+      {entry.collection === 'news' ? <div class="news-body"><Content/></div> : <Content/>}
+      {gallery.length > 0 && <section>
+        <h2>Фотогалерея</h2>
+        <div class="news-gallery">
+          {gallery.map(photo => (
+            <a href={photo.src}><img decoding="async" src={import.meta.env.DEV ? photo.src : '/thumbs' + photo.src + '.webp'} alt={photo.alt} loading="lazy"/></a>
+          ))}
+        </div>
+      </section>}
       {entry.collection === 'projects' && <ProjectMedia data={entry.data}/>}
       {'result' in data && data.result && <><h2 id="result">Результаты исследования{data.stage && " · " + data.stage}</h2><p>{data.result}</p></>}
       {entry.collection !== 'news' && data.source && <p><a href={data.source}>Источник ↗</a></p>}
@@ -61,5 +63,5 @@ const { Content } = await render(entry);
     </aside>}
     </div>
   </article>
-  {entry.collection === "news" && <NewsViewer/>}
+  {hasViewer && <NewsViewer/>}
 </Base>

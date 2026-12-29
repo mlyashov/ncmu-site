@@ -15,7 +15,7 @@ function plainText(html = '') {
 const articles = (await detailPages()).map(({ props: {entry, parent} }) => {
   const d = entry.data;
   const text = [plainText(entry.rendered?.html), d.date, ...d.categories,
-    'code' in d && [d.code, d.result, d.stage],
+    'code' in d && [d.code, d.result, d.stage, ...d.videos.map(video => video.title)],
     'authors' in d && d.authors,
     'journal' in d && [d.journal, d.type, d.doi],
     'email' in d && d.email, 'model' in d && d.model,

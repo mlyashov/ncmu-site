@@ -1,18 +1,20 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 interface Props { data: CollectionEntry<'projects'>['data'] }
-const { photos, charts, videos } = Astro.props.data;
+const { charts, videos } = Astro.props.data;
 ---
-{[{title:'Фотографии', items: photos}, {title:'Графики', items: charts}].map(group =>
-  group.items.length > 0 && <section>
-    <h2>{group.title}</h2>
-    {group.items.map(image => <figure class="mt-6">
-      <img src={image.src} alt={image.alt} loading="lazy"/><figcaption>{image.alt}</figcaption>
-    </figure>)}
-  </section>
-)}
-{videos.length > 0 && <section><h2>Видео</h2>
-  {videos.map(video => <figure class="mt-6">
+{charts.length > 0 && <section><h2>Графики</h2>
+  {charts.map(image => <figure class="mt-6">
+    <img src={image.src} alt={image.alt} loading="lazy"/><figcaption>{image.alt}</figcaption>
+  </figure>)}
+</section>}
+{videos.length > 0 && <section id="videos"><h2>Видео</h2>
+  {videos.map((video, index) => 'driveId' in video ? <figure id={`video-${index + 1}`} class="mt-6">
+    <iframe class="aspect-video w-full rounded-lg" loading="lazy" title={video.title}
+      src={`https://drive.google.com/file/d/${video.driveId}/preview`} allowfullscreen></iframe>
+    <figcaption>{video.title} · <a class="inline-block" href={`https://drive.google.com/file/d/${video.driveId}/view?usp=drive_link`}
+      aria-label={`Открыть на Google Диске — ${video.title}`}>Открыть на Google Диске ↗</a></figcaption>
+  </figure> : <figure id={`video-${index + 1}`} class="mt-6">
     <video controls preload="metadata" src={video.src} aria-label={video.title}>
       <track kind="captions" src={video.captions} srclang="ru" label="Русский" default/>
     </video>

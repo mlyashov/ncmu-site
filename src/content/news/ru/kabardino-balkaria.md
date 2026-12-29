@@ -8,6 +8,7 @@ summary: "Сотрудники центра посетили лаборатор�
 image:
   src: /images/news-kabardino-balkaria.jpg
   alt: "Делегация в теплице"
+projects: [ru/lighting]
 gallery:
   - src: /images/news-kabardino-balkaria-1.png
     alt: "Знакомство с лабораторным оборудованием"

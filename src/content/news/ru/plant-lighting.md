@@ -8,7 +8,7 @@ summary: "Исследователи настроили обмен данным�
 image:
   src: /images/news-plant-lighting.jpg
   alt: "Измерение спектра под фитосветильником"
-projects: [ru/greenhouse]
+projects: [ru/greenhouse, ru/lighting]
 gallery:
   - src: /images/news-plant-lighting-1.jpg
     alt: "Настройка оборудования на стенде"
