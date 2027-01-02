@@ -7,13 +7,13 @@ import SectionLinks from './SectionLinks.astro';
   <div class="wrap bar">
     <Brand/>
     <nav aria-label="Основное меню" class="wide-nav">
-      <SectionLinks/>
+      <SectionLinks showHome/>
     </nav>
     <a class="search-link" href="/search/" aria-label="Поиск по сайту"><Search size={19}/></a>
     <details class="mobile">
       <summary aria-label="Меню"><Menu/><X/></summary>
       <nav aria-label="Мобильное меню">
-        <SectionLinks/>
+        <SectionLinks showHome/>
       </nav>
     </details>
   </div>

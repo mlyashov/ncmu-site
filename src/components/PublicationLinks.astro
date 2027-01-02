@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { data: CollectionEntry<'publications'>['data'] }
+const { title, doi, source, relatedSource } = Astro.props.data;
+const label = source?.includes('ieeexplore.ieee.org') ? 'IEEE Xplore'
+  : source?.includes('fips.ru') ? 'Реестр ФИПС' : 'На сайте журнала';
+const secondary = relatedSource?.includes('elibrary.ru') ? 'eLIBRARY' : 'Выпуск журнала';
+---
+{(source || doi || relatedSource) && <div class="sources">
+  {source && <a href={source} aria-label={label + ' — ' + title}>{label} ↗</a>}
+  {doi && <a href={'https://doi.org/' + doi}>DOI {doi}</a>}
+  {relatedSource && <a href={relatedSource} aria-label={secondary + ' — ' + title}>{secondary} ↗</a>}
+</div>}
+<style>
+  .sources {display:flex;flex-wrap:wrap;gap:0 1.25rem;margin-top:.5rem;color:var(--green);font-size:.875rem}
+  a {padding-block:.4rem;text-decoration:underline;text-underline-offset:.2em}
+  a:hover {color:var(--forest)}
+</style>

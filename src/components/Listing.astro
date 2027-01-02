@@ -10,7 +10,7 @@ const { entries, compact } = Astro.props;
   {entries.map(entry => <div class="news">
     {compact && entry.data.image && (
       <div class="news-thumbnail">
-        <img decoding="async" src={import.meta.env.DEV ? entry.data.image.src : '/thumbs' + entry.data.image.src + '.webp'} alt={entry.data.image.alt} loading="lazy"/>
+        <img decoding="async" data-image="thumb" src={entry.data.image.src} alt={entry.data.image.alt} loading="lazy"/>
       </div>
     )}
     <div>

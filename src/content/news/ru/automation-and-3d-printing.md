@@ -9,7 +9,7 @@ summary: "На заседании консорциума в МГТУ «СТАН�
 image:
   src: /images/news-automation-and-3d-printing.jpg
   alt: "Участники заседания консорциума"
-projects: [ru/printing, ru/turning]
+projects: [ru/printing, ru/turning, ru/monitoring]
 gallery:
   - src: /images/news-automation-and-3d-printing-1.jpg
     alt: "Исследователь у станка"

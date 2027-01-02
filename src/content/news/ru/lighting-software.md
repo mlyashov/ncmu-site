@@ -8,7 +8,7 @@ summary: "В центре зарегистрировали программу д
 image:
   src: /images/news-lighting-software.jpg
   alt: "Рабочее место у фитосветильника"
-projects: [ru/greenhouse, ru/lighting]
+projects: [ru/lighting]
 gallery:
   - src: /images/news-lighting-software-1.jpg
     alt: "Работа с программой освещения"

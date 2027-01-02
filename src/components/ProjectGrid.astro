@@ -7,11 +7,11 @@ const entries = await materials('projects');
 <div class="project-grid">
   {entries.map(entry =>
     <a class="project" href={href(entry)}>
-      <div class="photo"><img alt="" loading="lazy" src={entry.data.image.src} /></div>
+      <div class="photo"><img data-image="card" alt="" loading="lazy" src={entry.data.image.src} /></div>
       <div class="project-body">
         {entry.data.draft && <Draft/>}
         <h3>{entry.data.title}</h3>
-        <p>{entry.data.summary}</p>
+        <p>{entry.data.cardSummary ?? entry.data.summary}</p>
         <span class="link">Подробнее <ArrowRight size={15} aria-hidden="true"/></span>
       </div>
     </a>

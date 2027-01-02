@@ -8,7 +8,7 @@ summary: "Валерия Гвинджилия рассказала, как из�
 image:
   src: /images/news-cnc-measurements.jpg
   alt: "Демонстрация измерительного комплекса"
-projects: [ru/monitoring]
+projects: [ru/monitoring, ru/turning]
 gallery:
   - src: /images/news-cnc-measurements-1.jpg
     alt: "Осмотр комплекта приборов"

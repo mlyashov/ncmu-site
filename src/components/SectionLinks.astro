@@ -1,6 +1,8 @@
 ---
 import { sections } from '../site';
 
+interface Props { showHome?: boolean }
+const { showHome } = Astro.props;
 const links = (await sections()).filter(({ entry }) => entry.data.menu);
 function current(slug: string) {
   const section = `/${slug}/`;
@@ -8,6 +10,7 @@ function current(slug: string) {
   if (Astro.url.pathname.startsWith(section)) return 'location';
 }
 ---
+{showHome && <a href="/" aria-current={Astro.url.pathname === "/" ? "page" : undefined}>Главная</a>}
 {links.map(({ entry, slug }) => (
   <a href={`/${slug}/`} aria-current={current(slug)}>
     {entry.data.shortTitle ?? entry.data.title}

@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 import { existsSync } from 'node:fs';
 import type { Catalog } from './catalogs';
 
-function loader(name: Catalog | 'sections' | 'research') {
+function loader(name: Catalog | 'sections' | 'research' | 'director') {
   return glob({
     base: './src/content/' + name,
     pattern: '*/*.md',
@@ -38,7 +38,6 @@ const material = {
   source: url.optional(),
 };
 const projects = z.array(reference('projects'));
-const team = z.array(reference('team')).default([]);
 
 export const collections = {
   sections: defineCollection({
@@ -64,7 +63,6 @@ export const collections = {
     loader: loader('projects'),
     schema: z.strictObject({
       ...material, code: text, image,
-      team,
       photos: z.array(image).default([]),
       zoomPhotos: z.boolean().default(false),
       charts: z.array(image).default([]),
@@ -76,25 +74,28 @@ export const collections = {
         }),
         z.strictObject({ title: text, driveId: text.regex(/^[a-zA-Z0-9_-]+$/) }),
       ])).default([]),
-      result: text.optional(), stage: text.optional(), slide: text.optional(),
+      result: text.optional(), stage: text.optional(), slide: text.optional(), cardSummary: text.optional(),
     }),
   }),
   publications: defineCollection({
     loader: loader('publications'),
     schema: z.strictObject({
       ...material, date: z.union([date, z.string().regex(/^\d{4}$/)]),
-      authors: z.array(text).min(1), type: text, journal: text,
+      authors: z.array(text).min(1), type: z.enum([
+        'Статья', 'Материалы конференции', 'Программа для ЭВМ', 'База данных', 'Заявка на патент',
+      ]),
+      journal: text, relatedSource: url.optional(),
       doi: text.regex(/^10\.\d{4,9}\/\S+$/).optional(),
-      projects: projects.default([]), team,
+      projects: projects.default([]),
     }),
   }),
-  team: defineCollection({
-    loader: loader('team'),
+  director: defineCollection({
+    loader: loader('director'),
     schema: z.strictObject({ ...material, email: z.email().optional() }),
   }),
   equipment: defineCollection({
     loader: loader('equipment'),
-    schema: z.strictObject({ ...material, projects: projects.default([]), model: text.optional() }),
+    schema: z.strictObject({ ...material, projects: projects.default([]), image, model: text, caption: text.optional() }),
   }),
   news: defineCollection({
     loader: loader('news'),

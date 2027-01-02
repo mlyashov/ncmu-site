@@ -4,6 +4,7 @@ draft: false
 date: "2026-03-03"
 categories: [ДГТУ о коллективе и проектах]
 source: https://news.donstu.ru/news/nauchno-tekhnicheskiy-sovet-dgtu-rassmotrel-proekty-v-sfere-stankostroeniya-i-mikroelektroniki
+projects: [ru/printing, ru/monitoring, ru/turning]
 summary: "На заседании представили программу НЦМУ и три прикладных исследования в области обработки металла и контроля 3D-печати."
 image:
   src: /images/news-science-council.jpg

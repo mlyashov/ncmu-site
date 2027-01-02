@@ -9,17 +9,21 @@ import Base from '../../layouts/Base.astro';
 import Metadata from '../../components/Metadata.astro';
 import Draft from '../../components/Draft.astro';
 
-export async function getStaticPaths() { return detailPages(); }
+export async function getStaticPaths() {
+  return (await detailPages()).filter(({ props }) => !['publications', 'equipment'].includes(props.entry.collection));
+}
 const { entry, parent, related } = Astro.props;
 const { data } = entry;
 const gallery = entry.collection === 'news' ? entry.data.gallery
   : entry.collection === 'projects' ? entry.data.photos : [];
 const hasViewer = entry.collection === 'news' || gallery.length > 0
   || (entry.collection === 'projects' && entry.data.zoomPhotos);
-const groups = (await sections()).map(({entry: page, slug}) => ({
-  title: page.data.title,
-  items: related.filter(item => catalogs[item.collection] === slug),
-})).filter(group => group.items.length);
+const groups = (await sections())
+  .filter(({ slug }) => entry.collection !== 'projects' || slug === catalogs.news || slug === catalogs.publications)
+  .map(({entry: page, slug}) => ({
+    title: page.data.title,
+    items: related.filter(item => catalogs[item.collection] === slug),
+  })).filter(group => group.items.length);
 const { Content } = await render(entry);
 ---
 <Base title={data.title} description={data.summary}>
@@ -36,17 +40,13 @@ const { Content } = await render(entry);
       {'code' in data && <small>{data.code}{(data.categories.length || data.date) ? ' · ' : ''}</small>}
       <Metadata entry={entry}/>
       {entry.collection !== 'news' && <p class="intro-text">{data.summary}</p>}
-      {'authors' in data && <p>{data.authors.join(', ')}</p>}
-      {'journal' in data && <p>{data.journal}</p>}
-      {'doi' in data && data.doi && <p><a href={'https://doi.org/' + data.doi}>DOI {data.doi}</a></p>}
-      {'email' in data && data.email && <p><a href={'mailto:' + data.email}>{data.email}</a></p>}
       {'model' in data && data.model && <p>Модель {data.model}</p>}
       {entry.collection === 'news' ? <div class="news-body"><Content/></div> : <Content/>}
       {gallery.length > 0 && <section>
         <h2>Фотогалерея</h2>
         <div class="news-gallery">
           {gallery.map(photo => (
-            <a href={photo.src}><img decoding="async" src={import.meta.env.DEV ? photo.src : '/thumbs' + photo.src + '.webp'} alt={photo.alt} loading="lazy"/></a>
+            <a href={photo.src}><img decoding="async" data-image="thumb" src={photo.src} alt={photo.alt} loading="lazy"/></a>
           ))}
         </div>
       </section>}
@@ -56,7 +56,7 @@ const { Content } = await render(entry);
     </div>
     {groups.length > 0 && <aside aria-label="Связанные материалы">
       {groups.map(group => <section>
-        <h2 class="eyebrow">{group.items[0].collection === 'team' && entry.collection === 'publications' ? 'Профили авторов' : group.title}</h2>
+        <h2 class="eyebrow">{group.title}</h2>
         <ul>{group.items.map(item => <li>{item.data.draft && <Draft/>}
           <a href={href(item)}>{item.data.title}</a></li>)}</ul>
       </section>)}

@@ -1,0 +1,41 @@
+---
+import { materials, slug } from '../site';
+import Draft from './Draft.astro';
+import PublicationLinks from './PublicationLinks.astro';
+
+const entries = await materials('publications');
+const sections = [
+  { id: 'articles', title: 'Статьи', types: ['Статья'] },
+  { id: 'conferences', title: 'Материалы конференций', types: ['Материалы конференции'] },
+  { id: 'software', title: 'Программы и базы данных', types: ['Программа для ЭВМ', 'База данных'] },
+  { id: 'applications', title: 'Заявки на патенты', types: ['Заявка на патент'] },
+].map(group => ({ ...group, items: entries.filter(entry => group.types.includes(entry.data.type)) }))
+  .filter(group => group.items.length);
+---
+<nav aria-label="Виды публикаций">
+  {sections.map(group => <a href={'#' + group.id}>{group.title} <span>{group.items.length}</span></a>)}
+</nav>
+{sections.map(group => <section id={group.id} tabindex="-1">
+  <h2 class="display">{group.title}</h2>
+  {group.items.map(entry => <article id={slug(entry)} tabindex="-1">
+    {entry.data.draft && <Draft/>}
+    <h3>{entry.data.title}</h3>
+    <p>{entry.data.authors.join(', ')}</p>
+    <p class="journal">{entry.data.journal}</p>
+    <PublicationLinks data={entry.data}/>
+  </article>)}
+</section>)}
+{!sections.length && <p>Опубликованных материалов пока нет.</p>}
+<style>
+  nav {display:flex;flex-wrap:wrap;gap:.5rem}
+  nav a {display:flex;align-items:center;gap:.6rem;font-size:.925rem;font-weight:600;background:var(--mist);border-radius:var(--round);padding:.65rem .9rem}
+  nav a:hover {background:var(--line)}
+  span {color:var(--green)}
+  section {margin-top:var(--section)}
+  h2 {font-size:var(--title);margin-bottom:1rem}
+  article {border-top:1px solid var(--line);padding-block:1.35rem}
+  article:target {border-color:var(--green);background:var(--mist)}
+  h3,p {max-width:90ch}
+  p {margin-top:.4rem}
+  .journal {color:var(--muted);font-size:.925rem}
+</style>

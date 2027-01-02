@@ -8,7 +8,7 @@ summary: "Светильники в теплице обмениваются да
 image:
   src: /images/news-wireless-lighting.jpg
   alt: "Исследователь у фитосветильника"
-projects: [ru/greenhouse, ru/lighting]
+projects: [ru/lighting]
 gallery:
   - src: /images/news-wireless-lighting-1.jpg
     alt: "Демонстрация беспроводного управления"

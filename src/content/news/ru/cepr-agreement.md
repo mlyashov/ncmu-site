@@ -4,6 +4,7 @@ draft: false
 date: "2026-05-22"
 categories: [Станкостроение и 3D-печать]
 source: https://news.donstu.ru/news/dgtu-i-ooo-tsepr-sozdadut-sovmestnye-resheniya-dlya-promyshlennoy-avtomatizatsii
+projects: [ru/monitoring, ru/turning]
 summary: "На выставке «Металлообработка-2026» университет и компания подписали соглашение о сотрудничестве в области роботизации и автоматизации станков."
 image:
   src: /images/news-cepr-agreement.jpg

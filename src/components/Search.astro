@@ -18,11 +18,11 @@ const articles = (await detailPages()).map(({ props: {entry, parent} }) => {
     'code' in d && [d.code, d.result, d.stage, ...d.videos.map(video => video.title)],
     'authors' in d && d.authors,
     'journal' in d && [d.journal, d.type, d.doi],
-    'email' in d && d.email, 'model' in d && d.model,
   ].flat().filter(Boolean).join(' ');
-  return { title: d.title, summary: d.summary, text, url: href(entry), parent, draft: d.draft };
+  const title = 'model' in d ? d.title + ' ' + d.model : d.title;
+  return { title, summary: d.summary, text, url: href(entry), parent, draft: d.draft };
 });
-const pages = (await sections()).filter(page => page.slug !== 'search' && page.slug !== 'team').map(({entry,slug}) => ({
+const pages = (await sections()).filter(page => page.slug !== 'search').map(({entry,slug}) => ({
   title: entry.data.title, url: sectionHref(slug), parent: 'Раздел', draft: entry.data.draft,
   summary: entry.data.summary ?? '',
   text: [plainText(entry.rendered?.html), slug === 'contacts' && Object.values(contacts).join(' '),

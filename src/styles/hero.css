@@ -13,7 +13,6 @@
 .hero::after {content:"";z-index:-1;background:linear-gradient(90deg,#031d1bf5,#041b19bb 40%,transparent 80%),linear-gradient(0deg,#00150f66,transparent 42%)}
 .hero-inner {padding:clamp(28px,3vw,42px) clamp(20px,4vw,56px)}
 .hero .eyebrow {color:#b4f7dc;letter-spacing:.1em}
-.hero .eyebrow::before {content:"";width:26px;height:2px;background:currentColor}
 .hero h1 {font-size:clamp(1.75rem,3.3vw,2.625rem);line-height:1.15;font-weight:700;letter-spacing:-.035em;margin:14px 0 10px}
 .university {font-size:1rem;color:#edf4f2;max-width:70%;text-wrap:balance}
 .hero .action {margin-top:26px;background:white;color:var(--forest)}

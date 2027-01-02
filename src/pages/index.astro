@@ -41,7 +41,7 @@ const contacts = pages.find(page => page.slug === 'contacts')?.entry.data;
       <a class="link" href="/infrastructure/">Подробнее об инфраструктуре <ArrowRight size={16}/></a>
     </div>
     <div class="facility">
-      {facility.image && <img src={facility.image.src} width="1536" height="1024" loading="lazy" alt={facility.image.alt}/>}
+      {facility.image && <img data-image="card" src={facility.image.src} width="760" height="393" loading="lazy" alt={facility.image.alt}/>}
       <p>{facility.homeSummary ?? facility.summary}</p>
     </div>
   </section>}

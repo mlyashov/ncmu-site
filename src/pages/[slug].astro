@@ -2,6 +2,8 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectGrid from '../components/ProjectGrid.astro';
+import Equipment from '../components/Equipment.astro';
+import Publications from '../components/Publications.astro';
 import Listing from '../components/Listing.astro';
 import Draft from '../components/Draft.astro';
 import PageHeading from '../components/PageHeading.astro';
@@ -13,7 +15,7 @@ import Contacts from '../components/Contacts.astro';
 
 export async function getStaticPaths() {
   const pages = await sections();
-  return pages.filter(page => page.slug !== 'team' && page.slug !== 'news').map(({slug, entry}) => ({
+  return pages.filter(page => page.slug !== 'news').map(({slug, entry}) => ({
     params: {slug}, props: {entry},
   }));
 }
@@ -30,7 +32,10 @@ const { Content } = await render(entry);
       <Contacts summary={entry.data.summary}><Content /></Contacts>
     ) : <>
       {entry.data.summary && <p class="intro-text">{entry.data.summary}</p>}
-      {catalog === 'projects' ? <ProjectGrid/> : catalog && <Listing entries={await materials(catalog)}/>}
+      {catalog === 'projects' ? <ProjectGrid/>
+        : catalog === 'publications' ? <Publications/>
+        : catalog === 'equipment' ? <Equipment/>
+        : catalog && <Listing entries={await materials(catalog)}/>}
       {slug === 'search' && <Search/>}
       {slug === 'about'
         ? <About data={entry.data}><Content /></About>

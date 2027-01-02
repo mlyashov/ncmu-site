@@ -10,11 +10,13 @@ export function slug({ id }: { id: string }) {
 }
 
 export function href(entry: Material) {
+  if (entry.collection === 'publications' || entry.collection === 'equipment')
+    return '/' + catalogs[entry.collection] + '/#' + slug(entry);
   return '/' + catalogs[entry.collection] + '/' + slug(entry) + '/';
 }
 
 export function sectionHref(slug: string) {
-  return slug === 'team' ? '/about/#team' : '/' + slug + '/';
+  return '/' + slug + '/';
 }
 
 export async function sections(locale = 'ru') {
@@ -24,14 +26,17 @@ export async function sections(locale = 'ru') {
     .map(entry => ({ entry, slug: slug(entry) }));
 }
 
+type ListEntry = CollectionEntry<Catalog | 'research'>;
+
+function byDateAndOrder(a: ListEntry, b: ListEntry) {
+  return (b.data.date ?? '').localeCompare(a.data.date ?? '')
+    || a.data.order - b.data.order || a.id.localeCompare(b.id);
+}
+
 export async function materials<C extends Catalog | 'research'>(name: C, locale = 'ru') {
   const entries = await getCollection(name, entry => entry.id.startsWith(locale + '/') && visible(entry));
-  return entries.sort((a, b) => {
-    const byDate = (b.data.date ?? '').localeCompare(a.data.date ?? '');
-    const byOrder = a.data.order - b.data.order;
-    return (['news', 'publications'].includes(name) ? byDate || byOrder : byOrder)
-      || a.id.localeCompare(b.id);
-  });
+  if (name === 'news' || name === 'publications') return entries.sort(byDateAndOrder);
+  return entries.sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
 }
 
 // Строим обе стороны каждой связи один раз при генерации маршрутов.
@@ -43,11 +48,8 @@ export async function detailPages(locale = 'ru') {
   for (const entry of all) related.set(entry, new Set());
   for (const entry of all) {
     const { data } = entry;
-    const refs = [
-      ...('team' in data ? data.team : []),
-      ...('projects' in data ? data.projects : []),
-    ];
-    for (const ref of refs) {
+    if (!('projects' in data)) continue;
+    for (const ref of data.projects) {
       const key = ref.collection + ':' + ref.id;
       const target = index.get(key);
       if (!target || target.id.split('/')[0] !== entry.id.split('/')[0])
@@ -65,9 +67,11 @@ export async function detailPages(locale = 'ru') {
     const section = catalogs[entry.collection];
     const parent = parents.find(item => item.slug === section);
     if (!parent) throw new Error('Нет доступного раздела /' + section + '/ для ' + entry.id);
+    const items = [...related.get(entry)!];
+    if (entry.collection === 'projects') items.sort(byDateAndOrder);
     return {
       params: { slug: section, id: slug(entry) },
-      props: { entry, parent: parent.entry.data.title, related: [...related.get(entry)!] },
+      props: { entry, parent: parent.entry.data.title, related: items },
     };
   });
 }

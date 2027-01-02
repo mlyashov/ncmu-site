@@ -1,8 +1,9 @@
 import { relative, sep } from 'node:path';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { parse, walkSync, ELEMENT_NODE } from 'ultrahtml';
 
 import { origin, indexable } from './site-url.mjs';
+import { imageOptimizer } from './images.mjs';
 import { prepareDist } from './prepare-dist.mjs';
 const listFiles = () => new Set(readdirSync('dist', { recursive: true, withFileTypes: true })
   .filter(file => file.isFile())
@@ -22,6 +23,7 @@ export async function finishBuild() {
   const links = [];
   const routes = [];
   const navigation = new Map();
+  const optimize = imageOptimizer();
   let cover;
   for (const path of listFiles()) {
     if (path.endsWith('.css')) {
@@ -29,7 +31,9 @@ export async function finishBuild() {
         links.push({ path, value, url: new URL(value, origin + path) });
     }
     if (!path.endsWith('.html')) continue;
-    const html = readFileSync('dist' + path, 'utf8');
+    const original = readFileSync('dist' + path, 'utf8');
+    const html = await optimize(original);
+    if (html !== original) writeFileSync('dist' + path, html);
     const route = path.replace(/index\.html$/, '');
     const listed = route !== '/404.html' && route !== '/search/';
     if (listed) routes.push(route);
@@ -59,7 +63,8 @@ export async function finishBuild() {
           links.push({ path, value: item.url, url: new URL(item.url, origin) });
         }
       }
-      for (const value of [href, src, property === 'og:image' && content]) {
+      const variants = node.attributes.srcset?.split(',').map(item => item.trim().split(/\s+/)[0]) ?? [];
+      for (const value of [href, src, node.attributes.poster, ...variants, property === 'og:image' && content]) {
         if (!value) continue;
         const url = new URL(value, origin + path);
         if (url.origin !== origin) continue;

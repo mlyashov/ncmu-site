@@ -4,6 +4,7 @@ draft: false
 date: "2026-03-16"
 categories: [Станкостроение и 3D-печать]
 source: https://news.donstu.ru/news/sotrudniki-dgtu-razrabotali-metodiku-ispytaniya-stankov-s-chpu
+projects: [ru/monitoring, ru/turning]
 summary: "Во время стажировки на Азовском оптико-механическом заводе специалисты предложили оценивать режимы резания по вибрации, звуку и силе."
 image:
   src: /images/news-cnc-tests.png

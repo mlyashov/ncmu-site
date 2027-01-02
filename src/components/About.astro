@@ -1,12 +1,10 @@
 ---
-import { render, type CollectionEntry } from 'astro:content';
+import { getEntry, render, type CollectionEntry } from 'astro:content';
 import { ArrowRight, ArrowUpRight } from '@lucide/astro';
-import { href, materials } from '../site';
-
 interface Props { data: CollectionEntry<'sections'>['data'] }
 const { image, partners } = Astro.props.data;
-const director = (await materials('team')).find(person => person.id === 'ru/naumov');
-if (!director) throw new Error('Нет открытого профиля руководителя НЦМУ');
+const director = await getEntry('director', 'ru/naumov');
+if (!director || director.data.draft) throw new Error('Нет описания руководителя НЦМУ');
 const { Content: Bio } = await render(director);
 ---
 <div class="reading">
@@ -21,7 +19,6 @@ const { Content: Bio } = await render(director);
     {image && <img class="portrait" src={image.src} alt={image.alt} width="500" height="666"/>}
     <h3>{director.data.title}</h3>
     <div class="article mt-2"><Bio /></div>
-    <a class="link" href={href(director)}>Проекты и публикации <ArrowUpRight size={16}/></a>
   </section>
 </div>
 {partners && <section class="mt-10" aria-labelledby="partners-title">
@@ -29,7 +26,7 @@ const { Content: Bio } = await render(director);
   <ul class="partners">
     {partners.map(({ name, url, logo }) => <li>
       <a href={url}>
-        <img src={logo} alt=""/>
+        <img loading="lazy" src={logo} alt=""/>
         <span>{name} <ArrowUpRight size={17}/></span>
       </a>
     </li>)}
@@ -39,7 +36,14 @@ const { Content: Bio } = await render(director);
   #team {align-self:start;padding:clamp(18px,2vw,28px);background:var(--mist);border-radius:14px}
   .portrait {width:11rem;height:auto;border-radius:var(--round);margin:18px 0}
   #team .article {font-size:.9375rem}
-  .partners {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:var(--gap)}
+  .partners {display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap)}
+  .partners li {width:calc((100% - 2 * var(--gap)) / 3)}
+  @media(max-width:52rem){
+    .partners li {width:calc((100% - var(--gap)) / 2)}
+  }
+  @media(max-width:34rem){
+    .partners li {width:100%}
+  }
   .partners a {display:block;height:100%;text-align:center;border-radius:var(--round)}
   .partners img {width:100%;height:8.5rem;object-fit:contain;background:var(--white);padding:16px 10%}
   .partners span {display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-weight:650}

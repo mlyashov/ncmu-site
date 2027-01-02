@@ -5,10 +5,10 @@ code: FZNE-2025-0007
 draft: false
 slide: Лазерное плавление
 image:
-  src: /images/slp-plate.png
-  alt: Цилиндры и площадки из стали 316L на платформе после лазерного плавления
+  src: /images/laser.webp
+  alt: Лазерное плавление металлического порошка
+cardSummary: Камеры снимают слой металла после лазерного плавления, чтобы найти на нём признаки возможных дефектов.
 summary: Исследование направлено на научное обоснование и экспериментальную проверку методов моделирования, интеллектуального мониторинга и адаптивного управления процессом селективного лазерного плавления металлических порошков.
-team: [ru/naumov, ru/kravchenko, ru/frolov, ru/chernyaev, ru/chernyaeva]
 ---
 
 ## Метод каскадного оптического контроля
@@ -34,8 +34,9 @@ team: [ru/naumov, ru/kravchenko, ru/frolov, ru/chernyaev, ru/chernyaeva]
 Камера К2 с кольцевым осветителем размещена на подвижном портале. Перемещениями по осям X и Y задается положение участка съемки, а по оси Z регулируется расстояние от объектива до поверхности слоя.
 
 <figure class="mt-6">
-<img class="w-full motion-reduce:hidden" src="/images/k2-rgb.webp" width="1152" height="768" alt="Перемещение камеры К2 над поверхностью слоя">
-<img class="hidden w-full motion-reduce:block" loading="lazy" src="/images/rgb-k2-0.png" width="1152" height="768" alt="Камера К2 над рабочим окном стенда">
+<video class="w-full" width="1152" height="768" autoplay muted loop playsinline poster="/images/rgb-k2-0.png" aria-label="Перемещение камеры К2 над поверхностью слоя">
+<source src="/videos/k2-rgb.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+</video>
 </figure>
 
 ## Моделирование процесса плавления

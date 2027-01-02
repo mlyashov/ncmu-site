@@ -3,25 +3,22 @@ import { dirname } from 'node:path';
 import sharp from 'sharp';
 import { origin, indexable } from './site-url.mjs';
 
+export function publicFile(path) {
+  const source = 'public' + path;
+  if (!lstatSync(source).isFile() || lstatSync(dirname(source)).isSymbolicLink())
+    throw new Error('Ожидался обычный файл ' + source);
+  return source;
+}
+
 export async function prepareDist(paths, routes, cover) {
   // Источник каждого файла должен быть указан на открытой странице.
   for (const path of paths) {
     if (!/^\/(mark\.svg|images\/[\w-]+\.(?:png|jpe?g|webp|avif|svg)|videos\/[\w-]+\.(?:mp4|webm|vtt))$/.test(path)) continue;
-    const source = 'public' + path;
-    if (!lstatSync(source).isFile() || lstatSync(dirname(source)).isSymbolicLink())
-      throw new Error('Ожидался обычный файл ' + source);
+    const source = publicFile(path);
     mkdirSync(dirname('dist' + path), { recursive: true });
     copyFileSync(source, 'dist' + path);
   }
 
-  mkdirSync('dist/thumbs/images', { recursive: true });
-  for (const path of paths) {
-    if (!path.startsWith('/thumbs/') || !path.endsWith('.webp')) continue;
-    const original = path.slice('/thumbs'.length, -'.webp'.length);
-    if (!paths.has(original)) throw new Error('Нет ссылки на оригинал ' + original);
-    await sharp('dist' + original).autoOrient().resize({ width: 400, withoutEnlargement: true })
-      .webp({ quality: 79 }).toFile('dist' + path);
-  }
   await sharp('dist' + (cover || '/mark.svg')).resize(1200, 630, { fit: cover ? 'cover' : 'contain' })
     .flatten({ background: 'white' }).jpeg({ quality: 84 }).toFile('dist/social.jpg');
 
